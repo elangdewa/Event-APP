@@ -13,11 +13,11 @@ return new class extends Migration
     {
        Schema::create('users', function (Blueprint $table) {
     $table->id();
-    $table->string('nama'); // boleh ganti jadi 'nama' kalau mau konsisten
+    $table->string('nama');
     $table->string('email')->unique();
     $table->timestamp('email_verified_at')->nullable();
     $table->string('password');
-    $table->enum('peran', ['penyelenggara', 'peserta'])->default('peserta'); // << tambah ini
+    $table->enum('peran', ['penyelenggara', 'peserta'])->default('peserta'); 
     $table->rememberToken();
     $table->timestamps();
 });
