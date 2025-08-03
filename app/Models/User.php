@@ -17,11 +17,14 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = [
-        'nama',
-        'email',
-        'password',
-    ];
+   protected $fillable = [
+    'nama',
+    'email',
+    'password',
+    'peran',
+    'email_verified_at',
+    'remember_token'
+];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -45,4 +48,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function teamMemberships()
+{
+    return $this->hasMany(TeamMember::class);
+}
 }

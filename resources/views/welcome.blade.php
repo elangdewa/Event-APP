@@ -74,105 +74,37 @@
     </style>
 </head>
 <body class="bg-slate-900 text-white">
-    <!-- Header -->
-  <header id="floating-header" class="fixed top-4 left-1/2 transform -translate-x-1/2 w-full max-w-6xl mx-auto px-4 z-50 transition-all duration-500">
-    <nav class="glass-effect rounded-2xl border border-gray-700/50 shadow-2xl shadow-black/20 px-6 py-3">
-        <div class="flex justify-between items-center">
-            <div class="flex-shrink-0">
-                <h1 class="text-2xl font-bold text-gradient animate-wave">Samudra Fest</h1>
-            </div>
+     @include('layouts.header')
 
-            <div class="hidden md:block">
-                <div class="flex items-center space-x-8">
-                    <a href="#beranda" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 relative group">
-                        Beranda
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-primary transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    <a href="#events" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 relative group">
-                        Events
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-primary transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    <a href="#tournament" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 relative group">
-                        Tournament
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-primary transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    <a href="#bazaar" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 relative group">
-                        Bazaar
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-primary transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="flex items-center space-x-4">
-                @if (Route::has('login'))
-                    <div class="flex items-center space-x-4">
-                        @auth
-                            <a href="{{ url('/dashboard') }}" class="bg-gradient-primary text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/25 transform hover:-translate-y-0.5 transition-all duration-300">
-                                Dashboard
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" class="text-gray-300 hover:text-blue-400 transition-colors">
-                                Masuk
-                            </a>
-
-                            @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="bg-gradient-primary text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/25 transform hover:-translate-y-0.5 transition-all duration-300">
-                                    Daftar
-                                </a>
-                            @endif
-                        @endauth
-                    </div>
-                @endif
-
-                <!-- Mobile menu button -->
-                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-blue-400 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="md:hidden hidden mt-4 pt-4 border-t border-gray-700">
-            <div class="flex flex-col space-y-3">
-                <a href="#beranda" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 py-2">Beranda</a>
-                <a href="#events" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 py-2">Events</a>
-                <a href="#tournament" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 py-2">Tournament</a>
-                <a href="#bazaar" class="text-gray-300 hover:text-blue-400 transition-colors duration-300 py-2">Bazaar</a>
-            </div>
-        </div>
-    </nav>
-</header>
-
-    <!-- Main Content Wrapper -->
     <div id="mainContent">
         <!-- Hero Section -->
-        <section id="beranda" class="min-h-screen bg-gradient-hero flex items-center justify-center relative overflow-hidden">
-            <!-- Floating particles -->
-            <div class="absolute inset-0">
-                <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400/30 rounded-full animate-float"></div>
-                <div class="absolute top-3/4 right-1/4 w-3 h-3 bg-purple-400/30 rounded-full animate-float" style="animation-delay: 2s;"></div>
-                <div class="absolute bottom-1/4 left-3/4 w-1.5 h-1.5 bg-blue-300/40 rounded-full animate-float" style="animation-delay: 4s;"></div>
-            </div>
+      <section id="beranda" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- Background video -->
+  <video id="bg-video" autoplay muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+        <source src="/images/header.mp4" type="video/mp4">
+    </video>
 
-            <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 relative z-10">
-                <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fade-in-up">
-                     <span class="text-gradient">Samudra Fest</span> 2025
-                </h1>
-                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto animate-fade-in-up-delay">
-                    Festival terbesar di Indonesia dengan konser musik, turnamen e-sport, dan acara lainnya. Bergabunglah dalam gelombang keseruan!
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up-delay-2">
-                    <button onclick="showRegister()" class="bg-gradient-primary text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-xl hover:shadow-blue-500/25 transform hover:-translate-y-1 transition-all duration-300">
-                        Daftar Sekarang
-                    </button>
-                    <button onclick="scrollToEvents()" class="border-2 border-blue-400 text-blue-400 px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-400 hover:text-white transform hover:-translate-y-1 transition-all duration-300">
-                        Lihat Events
-                    </button>
-                </div>
-            </div>
-        </section>
+    <!-- Overlay biar teks tetap terbaca -->
+    <div class="absolute inset-0 bg-black/50 z-0"></div>
+
+    <!-- Konten -->
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 relative z-10">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fade-in-up">
+            <span class="text-white">Samudra Fest</span> 2025
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto animate-fade-in-up-delay">
+            Festival terbesar di Indonesia dengan konser musik, turnamen e-sport, dan acara lainnya.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up-delay-2">
+            <button onclick="showRegister()" class="bg-gradient-primary text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-xl hover:shadow-blue-500/25 transform hover:-translate-y-1 transition-all duration-300">
+                Daftar Sekarang
+            </button>
+            <button onclick="scrollToEvents()" class="border-2 border-blue-400 text-blue-400 px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-400 hover:text-white transform hover:-translate-y-1 transition-all duration-300">
+                Lihat Events
+            </button>
+        </div>
+    </div>
+</section>
 
         <!-- Events Section -->
      <section id="events" class="py-20 bg-gray-800">
@@ -266,41 +198,88 @@
             </p>
         </div>
 
-        <div class="grid gap-6 max-w-3xl mx-auto">
-            <!-- FAQ Item 1 -->
-            <div class="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 hover:border-blue-400/50 transition-all duration-300">
-                <h3 class="text-xl font-semibold mb-3">📅 Kapan Samudra Fest diselenggarakan?</h3>
-                <p class="text-gray-400">Samudra Fest akan diselenggarakan pada tanggal 24-26 Desember 2025 di Jakarta Convention Center.</p>
+        <div class="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            <!-- FAQ Items -->
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-gray-800/50 border border-gray-700 rounded-2xl overflow-hidden hover:border-blue-400/50 transition-all duration-300">
+                    <button class="faq-btn w-full p-6 text-left flex justify-between items-center">
+                        <h3 class="text-xl font-semibold">📅 Kapan Samudra Fest diselenggarakan?</h3>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6">
+                        <p class="text-gray-400">Samudra Fest akan diselenggarakan pada tanggal 24-26 Desember 2025 di Jakarta Convention Center.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-gray-800/50 border border-gray-700 rounded-2xl overflow-hidden hover:border-blue-400/50 transition-all duration-300">
+                    <button class="faq-btn w-full p-6 text-left flex justify-between items-center">
+                        <h3 class="text-xl font-semibold">🎫 Bagaimana cara membeli tiket?</h3>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6">
+                        <p class="text-gray-400">Tiket dapat dibeli secara online melalui website ini setelah melakukan registrasi akun. Pembayaran dapat dilakukan melalui berbagai metode pembayaran digital.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-gray-800/50 border border-gray-700 rounded-2xl overflow-hidden hover:border-blue-400/50 transition-all duration-300">
+                    <button class="faq-btn w-full p-6 text-left flex justify-between items-center">
+                        <h3 class="text-xl font-semibold">🎮 Bagaimana cara mendaftar turnamen?</h3>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6">
+                        <p class="text-gray-400">Untuk mendaftar turnamen, Anda perlu memiliki akun terlebih dahulu. Setelah login, pilih turnamen yang diinginkan dan ikuti prosedur pendaftaran yang tersedia.</p>
+                    </div>
+                </div>
             </div>
 
-            <!-- FAQ Item 2 -->
-            <div class="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 hover:border-blue-400/50 transition-all duration-300">
-                <h3 class="text-xl font-semibold mb-3">🎫 Bagaimana cara membeli tiket?</h3>
-                <p class="text-gray-400">Tiket dapat dibeli secara online melalui website ini setelah melakukan registrasi akun. Pembayaran dapat dilakukan melalui berbagai metode pembayaran digital.</p>
-            </div>
+            <div class="space-y-4">
+                <!-- FAQ Item 4 -->
+                <div class="bg-gray-800/50 border border-gray-700 rounded-2xl overflow-hidden hover:border-blue-400/50 transition-all duration-300">
+                    <button class="faq-btn w-full p-6 text-left flex justify-between items-center">
+                        <h3 class="text-xl font-semibold">💰 Apakah ada pengembalian dana untuk tiket?</h3>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6">
+                        <p class="text-gray-400">Tiket yang sudah dibeli tidak dapat dikembalikan atau diuangkan, tetapi dapat dialihkan ke orang lain dengan pemberitahuan kepada panitia minimal 7 hari sebelum acara.</p>
+                    </div>
+                </div>
 
-            <!-- FAQ Item 3 -->
-            <div class="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 hover:border-blue-400/50 transition-all duration-300">
-                <h3 class="text-xl font-semibold mb-3">🎮 Bagaimana cara mendaftar turnamen?</h3>
-                <p class="text-gray-400">Untuk mendaftar turnamen, Anda perlu memiliki akun terlebih dahulu. Setelah login, pilih turnamen yang diinginkan dan ikuti prosedur pendaftaran yang tersedia.</p>
-            </div>
+                <!-- FAQ Item 5 -->
+                <div class="bg-gray-800/50 border border-gray-700 rounded-2xl overflow-hidden hover:border-blue-400/50 transition-all duration-300">
+                    <button class="faq-btn w-full p-6 text-left flex justify-between items-center">
+                        <h3 class="text-xl font-semibold">🎪 Apakah bisa mendaftar sebagai tenant bazaar?</h3>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6">
+                        <p class="text-gray-400">Ya, pendaftaran tenant bazaar akan dibuka 3 bulan sebelum acara. Informasi lengkap akan diumumkan melalui website dan media sosial kami.</p>
+                    </div>
+                </div>
 
-            <!-- FAQ Item 4 -->
-            <div class="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 hover:border-blue-400/50 transition-all duration-300">
-                <h3 class="text-xl font-semibold mb-3">💰 Apakah ada pengembalian dana untuk tiket?</h3>
-                <p class="text-gray-400">Tiket yang sudah dibeli tidak dapat dikembalikan atau diuangkan, tetapi dapat dialihkan ke orang lain dengan pemberitahuan kepada panitia minimal 7 hari sebelum acara.</p>
-            </div>
-
-            <!-- FAQ Item 5 -->
-            <div class="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 hover:border-blue-400/50 transition-all duration-300">
-                <h3 class="text-xl font-semibold mb-3">🎪 Apakah bisa mendaftar sebagai tenant bazaar?</h3>
-                <p class="text-gray-400">Ya, pendaftaran tenant bazaar akan dibuka 3 bulan sebelum acara. Informasi lengkap akan diumumkan melalui website dan media sosial kami.</p>
-            </div>
-
-            <!-- FAQ Item 6 -->
-            <div class="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 hover:border-blue-400/50 transition-all duration-300">
-                <h3 class="text-xl font-semibold mb-3">🚗 Apakah tersedia tempat parkir?</h3>
-                <p class="text-gray-400">Ya, tersedia area parkir yang luas di Jakarta Convention Center dengan tarif parkir sesuai ketentuan venue.</p>
+                <!-- FAQ Item 6 -->
+                <div class="bg-gray-800/50 border border-gray-700 rounded-2xl overflow-hidden hover:border-blue-400/50 transition-all duration-300">
+                    <button class="faq-btn w-full p-6 text-left flex justify-between items-center">
+                        <h3 class="text-xl font-semibold">🚗 Apakah tersedia tempat parkir?</h3>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6">
+                        <p class="text-gray-400">Ya, tersedia area parkir yang luas di Jakarta Convention Center dengan tarif parkir sesuai ketentuan venue.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -377,7 +356,9 @@
             </div>
         </div>
     </footer>
-
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="czx1RGW26BoE35yXm7dAe";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -441,7 +422,43 @@
             }
         });
 
+        // Add FAQ dropdown functionality
+document.querySelectorAll('.faq-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        const answer = button.nextElementSibling;
+        const arrow = button.querySelector('svg');
 
+        // Close other answers
+        document.querySelectorAll('.faq-answer').forEach(item => {
+            if (item !== answer && item.classList.contains('!block')) {
+                item.classList.remove('!block');
+                item.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+            }
+        });
 
+        // Toggle current answer
+        answer.classList.toggle('!block');
+        arrow.classList.toggle('rotate-180');
+    });
+});
+
+ const videoElement = document.getElementById('bg-video');
+    const videoSources = [
+        '/images/header.mp4',
+        '/images/header2.mp4'
+    ];
+    let currentVideo = 0;
+
+    videoElement.addEventListener('ended', () => {
+        currentVideo++;
+        if (currentVideo >= videoSources.length) {
+            currentVideo = 0; // Ulang dari awal (loop)
+        }
+        videoElement.src = videoSources[currentVideo];
+        videoElement.load();
+        videoElement.play();
+    });
     </script>
+</body>
+</html>
 

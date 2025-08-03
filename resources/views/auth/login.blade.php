@@ -22,6 +22,7 @@
     </style>
 </head>
 <body class="bg-slate-900">
+    @include('layouts.header')
 
     <div class="min-h-screen flex">
         <!-- Left: Image with Overlay -->

@@ -22,6 +22,8 @@
     </style>
 </head>
 <body class="bg-slate-900">
+        @include('layouts.header')
+
     <div class="min-h-screen flex">
         <!-- Left: Image with Overlay -->
         <div class="hidden lg:block lg:w-2/3 relative h-screen">
@@ -71,11 +73,11 @@
                 <form method="POST" action="{{ route('register') }}" class="space-y-4">
                     @csrf
                     <div>
-                        <label for="name" class="block text-sm font-medium text-gray-300">Full Name</label>
-                        <input id="name" name="name" type="text" required autofocus
-                            class="mt-1 w-full bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-3 py-2 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm"
-                            placeholder="Enter your full name">
-                        <x-input-error :messages="$errors->get('name')" class="mt-1 text-xs" />
+                        <label for="nama" class="block text-sm font-medium text-gray-300">Full Name</label>
+    <input id="nama" name="nama" type="text" required autofocus
+        class="mt-1 w-full bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-3 py-2 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm"
+        placeholder="Enter your full name">
+    <x-input-error :messages="$errors->get('nama')" class="mt-1 text-xs" />
                     </div>
 
                     <div>
